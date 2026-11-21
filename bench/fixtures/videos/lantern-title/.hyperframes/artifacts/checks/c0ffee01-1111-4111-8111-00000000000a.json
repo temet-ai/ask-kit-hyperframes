@@ -1,0 +1,71 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_box_overflow",
+        "severity": "error",
+        "time": 4,
+        "selector": "#subtitle",
+        "message": "Text extends outside its nearest visual/container box.",
+        "containerSelector": "#root",
+        "text": "Lamplighters of Ankh-Morpork since the Year of the Prawn",
+        "fixHint": "Text is 2140px wide inside 1920px and overflows by up to 220px; allow wrapping with max-width or fitTextFontSize.",
+        "sourceFile": "index.html",
+        "firstSeen": 4,
+        "lastSeen": 10,
+        "occurrences": 2,
+        "times": [
+          4,
+          7,
+          10
+        ]
+      }
+    ],
+    "duration": 12,
+    "samples": [
+      1,
+      4,
+      7,
+      10
+    ],
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1,
+      7
+    ],
+    "checked": 6,
+    "passed": 6
+  }
+}

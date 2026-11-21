@@ -1,0 +1,69 @@
+id = "temet.hyperframes"
+name = "hyperframes"
+version = "0.1.0"
+min_ask_kit = "0.2.0"
+says = "making videos with HyperFrames (HTML compositions rendered to video), from the HyperFrames skills (your own, and the installed hyperframes plugin's), and the state of a HyperFrames project on disk: how to do something the way the skills say (the render contract, the paused single timeline and seek-safety, which animation adapter for which animation, audio placement and mixing, captions and subtitles, transitions, fonts and assets, variables, sub-compositions, snapshots and review, the CLI command and flags for a job, what a check or lint finding means and how to fix it), which workflow skill owns a kind of video (launch video, explainer, pull request video, music video, talking head, slideshow, short motion graphic, Remotion port), which registry block or component gives a named visual (CRT scanlines, glitch, film grain, lower third, chart) and how to add it; and what a project is: its compositions, length, size, clips and their timing, assets and whether each file exists, blocks installed, the last check and which frames or rules failed and why, whether it was rendered and when, and whether the source changed since; and acting on it (run a check, render, add a block, edit the composition)"
+keywords = ["hyperframes?", "video composition", "composition", "data-start", "data-duration", "__timelines", "paused timeline", "npx hyperframes", "snapshot", "registry block", "render the video", "video-state", "\\.hyperframes", "hyperframes (check|lint)( failed)?", "gsap timeline", "captions?", "lower third", "storyboard", "BRIEF\\.md"]
+route_hint = "making a HyperFrames video and the state of a HyperFrames project (how to build, animate, caption, mix audio, check, render; which skill or registry block fits; why a frame or check fails; whether a video is rendered) is hyperframes; how a web page renders in a browser, or Chrome automation, is browser; npm scripts, tests and installing packages are npm; recorded preferences about motion, video or writing are taste; what the code of a repository does or where something is defined is code; commits and branches are git; what a past session did with a video is sessions or mike"
+cite = "`path:line` of the skill section (hyperframes-cli/references/lint-validate-inspect.md:55) and, for a project, the file or report it was read from (index.html:68, .hyperframes/artifacts/checks/<id>.json)"
+instructions = "instructions.md"
+state_key = "${HF_REPO}"
+acts = [
+  "running the hyperframes CLI commands that render, scaffold, install or edit: render, init, add, capture, the timeline edit verbs, history begin, end and undo, media-treatment, tts, transcribe, beats, normalize-audio, remove-background, compare, grade-compare, clean (they write into the project or make files)",
+  "editing a project's composition files, assets and hyperframes.json with the repo source",
+]
+
+[[settings]]
+key = "HF_REPO"
+about = "the folder to look for HyperFrames projects in and to edit: the git root above the folder the agent works in, or that folder when there is no git root"
+detect = ["node", "-e", "const fs=require('fs'),p=require('path');let d=process.cwd();for(;;){if(fs.existsSync(p.join(d,'.git'))){console.log(d);process.exit()}const u=p.dirname(d);if(u===d)break;d=u}console.log(process.cwd())"]
+
+[[settings]]
+key = "SKILLS_DIR"
+about = "the folder holding your own HyperFrames skills (hyperframes, hyperframes-cli, hyperframes-registry, media-use, reverse-any-video, style-sampling). Read at run time; where one shares a name with a plugin skill, this one is used. Claude Code's user skills folder is the default"
+default = "~/.claude/skills"
+
+[[settings]]
+key = "PLUGIN_DIR"
+about = "the installed hyperframes plugin's folder (the version folder with skills/ and registry/ in it). Left empty, it is read from ~/.claude/plugins/installed_plugins.json"
+
+[[settings]]
+key = "HF_TIMEZONE"
+about = "the IANA time zone the answers show times in (for example Europe/London). Left empty, the machine's own zone"
+default = ""
+
+[[settings]]
+key = "HF_BIN"
+about = "path of the hyperframes command when it is not on PATH. Left empty, the project's node_modules, PATH and npm's npx cache are tried in that order, and nothing is installed"
+
+[[sources]]
+kind = "module"
+name = "hf"
+module = "hf.mjs"
+api = "api.d.ts"
+
+[[sources]]
+kind = "folder"
+name = "repo"
+path = "${HF_REPO}"
+about = "the repository holding the HyperFrames projects: compositions, assets, hyperframes.json and the .hyperframes state. Search and read it; when the ask may change things, edit it"
+# Credentials, dependencies, media and fonts are never searched or read: what the investigator reads goes to a model.
+exclude = [
+  ".env", ".env.*", "*.env", ".npmrc", ".yarnrc", ".yarnrc.yml", ".netrc", "*.pem", "*.key", "*token*", "*secret*", "*credential*", "id_rsa*", "id_ed25519*", "auth.json", "*.sock", "*cookie*",
+  "node_modules/**", "**/node_modules/**", ".git/**", "target/**", "**/target/**", "worktrees/**", "**/worktrees/**", "dist/**", "**/dist/**", "build/**", ".cache/**",
+  "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb",
+  "*.mp4", "*.webm", "*.mov", "*.gif", "*.png", "*.jpg", "*.jpeg", "*.webp", "*.mp3", "*.wav", "*.m4a", "*.ttf", "*.otf", "*.woff", "*.woff2",
+  "**/.hyperframes/artifacts/snapshots/**",
+]
+
+[[roles]]
+name = "video-specialist"
+when = "a how-to or why question about making a HyperFrames video: composition rules, timeline and seek-safety, animation adapters, audio, captions, transitions, registry blocks, which workflow skill, the CLI command for a job, what a check finding means"
+patterns = ["\\bhow (do|can|should) (i|we)\\b.*\\b(video|composition|clip|caption|audio|hyperframes?)\\b", "\\bwhich (skill|block|component|adapter|command)\\b", "\\b(data-start|data-duration|__timelines|class=\"clip\")"]
+instructions = "roles/video-specialist.md"
+
+[[roles]]
+name = "project-inspector"
+when = "a question about a particular HyperFrames project's state: its length and clips, missing assets, what the last check reported and why a frame or rule failed, whether it is rendered, or a request to check, fix or render it"
+patterns = ["\\b(is|was|has)\\b.*\\b(rendered|checked)\\b", "\\bwhy (does|did|is)\\b.*\\b(frame|check|lint)\\w*.*\\b(fail|error)\\w*", "\\bwhat did (the )?(last )?check\\b"]
+instructions = "roles/project-inspector.md"

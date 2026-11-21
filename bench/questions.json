@@ -1,0 +1,99 @@
+{
+  "about": "Kinds of question agents dig for by hand with HyperFrames: which skill to use for a kind of video, how a composition rule or CLI command works, which registry block gives a named visual, whether a project's parts have been rendered, and why a check failed. The project questions are put to the two small projects in bench/fixtures/videos and name them by path, because the kit otherwise answers about the repository the agent works in; run the bench from the kit's folder. The how-to, block and routing questions need the HyperFrames plugin installed, and their expectations are what its skills and registry said when the bench was written.",
+  "questions": [
+    {
+      "id": "rendered-and-current",
+      "q": "In bench/fixtures/videos, which projects have a render whose source is older than the project's current source, and is any project's render file missing?",
+      "expect": [
+        "lantern-title",
+        "earlier source|older",
+        "missing"
+      ]
+    },
+    {
+      "id": "why-check-failed",
+      "q": "In bench/fixtures/videos/lantern-title, an earlier check failed. Which rule failed, at what second, on which element, and what did the check say to do?",
+      "expect": [
+        "text_box_overflow",
+        "\\b4\\b",
+        "#subtitle",
+        "wrapping|max-width"
+      ]
+    },
+    {
+      "id": "last-check-current",
+      "q": "Did the last stored check of bench/fixtures/videos/lantern-title pass, and was it run on the current source?",
+      "expect": [
+        "pass",
+        "earlier|not (of )?the current|stale"
+      ]
+    },
+    {
+      "id": "missing-assets",
+      "q": "Which files does bench/fixtures/videos/lantern-title point at that do not exist, and where does it point at them?",
+      "expect": [
+        "assets/theme\\.mp3",
+        "index\\.html:20"
+      ]
+    },
+    {
+      "id": "film-grain-block",
+      "q": "Which registry block or component gives me film grain on a composition, and what command adds it?",
+      "expect": [
+        "grain",
+        "hyperframes add"
+      ]
+    },
+    {
+      "id": "audio-id",
+      "q": "In a HyperFrames composition, why does every audio element need an id? Which skill line says so?",
+      "expect": [
+        "mix|silent",
+        "id",
+        "\\.md:\\d+"
+      ]
+    },
+    {
+      "id": "skill-for-launch",
+      "q": "Which HyperFrames skill should I use for a launch video made from a website URL, and where does the entry skill say that?",
+      "expect": [
+        "product-launch-video",
+        "\\.md:\\d+"
+      ]
+    },
+    {
+      "id": "timeline-command",
+      "q": "Which hyperframes command lists the clips on a project's timeline with their start and end times, and how do I get it as JSON?",
+      "expect": [
+        "timeline",
+        "--json"
+      ]
+    },
+    {
+      "id": "projects-shot",
+      "do": "projects",
+      "params": {
+        "path": "bench/fixtures/videos"
+      },
+      "expect": [
+        "\"found\": 2",
+        "lantern-title",
+        "river-map",
+        "of an earlier source"
+      ]
+    },
+    {
+      "id": "failed-check-shot",
+      "do": "checks",
+      "params": {
+        "path": "bench/fixtures/videos/lantern-title",
+        "run": "failed"
+      },
+      "expect": [
+        "text_box_overflow",
+        "\"errors\": 1",
+        "layout 1 error"
+      ]
+    }
+  ]
+}

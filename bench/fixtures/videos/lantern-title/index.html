@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Lantern title</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <style>
+      :root { --bg: #101820; --ink: #f4efe4; --gold: #e8b23a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+      #title { position: absolute; left: 160px; top: 380px; color: var(--ink); font: 120px/1.1 Georgia, serif; }
+      #subtitle { position: absolute; left: 160px; top: 560px; color: var(--gold); font: 48px/1.2 Georgia, serif; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+      <div id="title" class="clip" data-start="0" data-duration="12" data-track-index="0">The Lantern Guild</div>
+      <div id="subtitle" class="clip" data-start="4" data-duration="8" data-track-index="1">Lamplighters of Ankh-Morpork since the Year of the Prawn</div>
+      <audio id="theme" class="clip" data-start="0" data-duration="12" data-track-index="2" src="assets/theme.mp3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#title", { opacity: 0, y: 40, duration: 1 }, 0);
+      tl.from("#subtitle", { opacity: 0, duration: 1 }, 4);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

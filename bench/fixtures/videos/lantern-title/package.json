@@ -1,0 +1,9 @@
+{
+  "name": "lantern-title",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npx --yes hyperframes check",
+    "render": "npx --yes hyperframes render"
+  }
+}

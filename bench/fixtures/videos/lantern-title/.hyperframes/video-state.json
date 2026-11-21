@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "historyId": "00000000-0000-4000-8000-000000000000",
+  "currentRevision": "a1b2c3d4-2222-4222-8222-000000000002",
+  "pendingChanges": false,
+  "files": {},
+  "revisions": {
+    "a1b2c3d4-1111-4111-8111-000000000001": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1794996019445,
+      "endedAt": 1794996019446,
+      "files": {
+        "index.html": {}
+      }
+    },
+    "a1b2c3d4-2222-4222-8222-000000000002": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1794996219445,
+      "endedAt": 1794996219446,
+      "files": {
+        "index.html": {}
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "a1b2c3d4-1111-4111-8111-000000000001",
+      "id": "c0ffee02-2222-4222-8222-00000000000b"
+    },
+    "revisions": {
+      "a1b2c3d4-1111-4111-8111-000000000001": [
+        {
+          "id": "c0ffee02-2222-4222-8222-00000000000b",
+          "scope": "project",
+          "report": "/nonexistent/lantern-title/.hyperframes/artifacts/checks/c0ffee02-2222-4222-8222-00000000000b.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9
+            }
+          },
+          "createdAt": 1794996122809,
+          "revision": "a1b2c3d4-1111-4111-8111-000000000001",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "c0ffee01-1111-4111-8111-00000000000a",
+        "scope": "project",
+        "report": "/nonexistent/lantern-title/.hyperframes/artifacts/checks/c0ffee01-1111-4111-8111-00000000000a.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9
+          }
+        },
+        "createdAt": 1794996022809,
+        "revision": null,
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {}
+  },
+  "renders": {
+    "latest": {
+      "id": "b0b0b0b0-1111-4111-8111-00000000000c",
+      "completedAt": 1794996143451,
+      "output": "/nonexistent/renders/lantern-title.mp4",
+      "status": "completed",
+      "revision": "a1b2c3d4-1111-4111-8111-000000000001"
+    },
+    "retainedRevisions": [
+      "a1b2c3d4-1111-4111-8111-000000000001"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
