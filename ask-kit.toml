@@ -12,6 +12,7 @@ acts = [
   "running the hyperframes CLI commands that render, scaffold, install or edit: render, init, add, capture, the timeline edit verbs, history begin, end and undo, media-treatment, tts, transcribe, beats, normalize-audio, remove-background, compare, grade-compare, clean (they write into the project or make files)",
   "editing a project's composition files, assets and hyperframes.json with the repo source",
 ]
+fits = ["hyperframes.json", ".hyperframes", { file = "index.html", has = "data-composition-id" }]
 
 [[settings]]
 key = "HF_REPO"
